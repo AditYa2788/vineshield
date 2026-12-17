@@ -1,6 +1,7 @@
-// Talks to the AWS backend (docs/api.md). Without VITE_API_URL it falls back to
-// an in-browser mock that follows the same contract, so the UI can be built and
-// demoed before the backend is deployed.
+// Talks to the AWS backend (docs/api.md). Farmer data falls back to an in-browser
+// mock that follows the same contract when VITE_API_URL is unset, or when
+// VITE_USE_MOCK=true (the API is deployed but its /farmers routes are not yet).
+// The /hello health check always uses the real API when VITE_API_URL is set.
 
 import adviceData from "@data/advice.json";
 import { strings } from "./i18n.js";
@@ -10,7 +11,7 @@ import {
 } from "./risk.js";
 
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-export const USING_MOCK = !API_URL;
+export const USING_MOCK = !API_URL || import.meta.env.VITE_USE_MOCK === "true";
 
 export class ApiError extends Error {
   constructor(code, message, status) {
@@ -170,7 +171,7 @@ export const api = USING_MOCK
     };
 
 export async function backendInfo() {
-  if (USING_MOCK) return null;
+  if (!API_URL) return null;
   try {
     return await request("GET", "/hello");
   } catch {
