@@ -1,7 +1,7 @@
 version = 0.1
 
 [default.global.parameters]
-stack_name = "draksha-kavach"
+stack_name = "vineshield"
 
 [default.build.parameters]
 cached = true
@@ -9,6 +9,6 @@ cached = true
 [default.deploy.parameters]
 region = "ap-south-1"
 resolve_s3 = true
-s3_prefix = "draksha-kavach"
+s3_prefix = "vineshield"
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = true

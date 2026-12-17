@@ -25,8 +25,8 @@ export default function App() {
 
   return (
     <main className="page">
-      <h1>द्राक्ष कवच</h1>
-      <p className="sub">Draksha Kavach · थंडीपासून द्राक्षबागेचे संरक्षण</p>
+      <h1>VineShield</h1>
+      <p className="sub">थंडीपासून द्राक्षबागेचे संरक्षण</p>
 
       <section className="card">
         <h2>API status</h2>

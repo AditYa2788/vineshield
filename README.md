@@ -1,8 +1,8 @@
-# Draksha Kavach (द्राक्ष कवच)
+# VineShield
 
 Frost alerts for Nashik grape farmers, in Marathi. Built for the WeMakeDevs × AWS **Winter Hacks** hackathon.
 
-Cold nights in December and January damage grape bunches around Nashik. Draksha Kavach checks the 48-hour forecast for each registered farmer every evening and, when a cold night is coming, emails them a Marathi alert with protective steps and a voice note.
+Cold nights in December and January damage grape bunches around Nashik. VineShield checks the 48-hour forecast for each registered farmer every evening and, when a cold night is coming, emails them a Marathi alert with protective steps and a voice note.
 
 > Work in progress: this README will grow during the hackathon.
 

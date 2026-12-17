@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Draksha Kavach - frost alerts for Nashik grape farmers
+Description: VineShield - frost alerts for Nashik grape farmers
 
 Parameters:
   AllowedOrigin:

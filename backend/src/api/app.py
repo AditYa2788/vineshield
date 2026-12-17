@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 def handler(event, context):
     body = {
-        "message": "नमस्कार! Draksha Kavach API is running.",
+        "message": "नमस्कार! VineShield API is running.",
         "region": os.environ.get("AWS_REGION", "unknown"),
         "time": datetime.now(timezone.utc).isoformat(),
     }
