@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "draksha-kavach"
+
+[default.build.parameters]
+cached = true
+
+[default.deploy.parameters]
+region = "ap-south-1"
+resolve_s3 = true
+s3_prefix = "draksha-kavach"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true

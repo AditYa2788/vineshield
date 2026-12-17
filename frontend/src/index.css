@@ -1,0 +1,59 @@
+:root {
+  font-family: "Noto Sans Devanagari", "Mukta", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1f1530;
+  background: #f6f2fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 0;
+  color: #4a1d6b;
+}
+
+.sub {
+  margin-top: 0.25rem;
+  color: #5c4d6e;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.good {
+  color: #1d6b3a;
+  font-size: 1.2rem;
+}
+
+.bad {
+  color: #a3221b;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #6f6480;
+  word-break: break-all;
+}
