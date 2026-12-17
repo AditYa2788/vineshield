@@ -6,6 +6,7 @@ template.yaml (or the Lambda's environment) without touching code.
 
 import os
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 
 
 @dataclass(frozen=True)
@@ -35,4 +36,12 @@ def load_thresholds(env=None):
 # morning (local time, Asia/Kolkata). The coldest hour is usually just before dawn.
 NIGHT_START_HOUR = 18
 NIGHT_END_HOUR = 8
-TIMEZONE = "Asia/Kolkata"
+TIMEZONE = "Asia/Kolkata"  # name Open-Meteo uses for local times
+
+# India has no daylight saving, so a fixed offset is exact and needs no tz database
+# (Windows Python ships without one).
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def today_ist(now=None):
+    return (now or datetime.now(IST)).astimezone(IST).date()
