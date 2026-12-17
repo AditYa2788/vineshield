@@ -27,8 +27,8 @@ Resources:
   ApiFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: src/api/
-      Handler: app.handler
+      CodeUri: src/
+      Handler: api.app.handler
       Events:
         Hello:
           Type: HttpApi

@@ -1,0 +1,213 @@
+{
+  "source": "Open-Meteo Geocoding API (GeoNames data, CC BY 4.0)",
+  "district": "Nashik, Maharashtra",
+  "villages": [
+    {
+      "id": "nashik",
+      "name_en": "Nashik",
+      "name_mr": "नाशिक",
+      "taluka_en": "Nashik",
+      "taluka_mr": "नाशिक",
+      "lat": 19.9973,
+      "lon": 73.791
+    },
+    {
+      "id": "niphad",
+      "name_en": "Niphad",
+      "name_mr": "निफाड",
+      "taluka_en": "Niphad",
+      "taluka_mr": "निफाड",
+      "lat": 20.0794,
+      "lon": 74.1093
+    },
+    {
+      "id": "pimpalgaon-baswant",
+      "name_en": "Pimpalgaon Baswant",
+      "name_mr": "पिंपळगाव बसवंत",
+      "taluka_en": "Niphad",
+      "taluka_mr": "निफाड",
+      "lat": 20.1704,
+      "lon": 73.9924
+    },
+    {
+      "id": "ozar",
+      "name_en": "Ozar",
+      "name_mr": "ओझर",
+      "taluka_en": "Niphad",
+      "taluka_mr": "निफाड",
+      "lat": 20.0947,
+      "lon": 73.9282
+    },
+    {
+      "id": "lasalgaon",
+      "name_en": "Lasalgaon",
+      "name_mr": "लासलगाव",
+      "taluka_en": "Niphad",
+      "taluka_mr": "निफाड",
+      "lat": 20.1427,
+      "lon": 74.2395
+    },
+    {
+      "id": "vinchur",
+      "name_en": "Vinchur",
+      "name_mr": "विंचूर",
+      "taluka_en": "Niphad",
+      "taluka_mr": "निफाड",
+      "lat": 20.1041,
+      "lon": 74.2261
+    },
+    {
+      "id": "dindori",
+      "name_en": "Dindori",
+      "name_mr": "दिंडोरी",
+      "taluka_en": "Dindori",
+      "taluka_mr": "दिंडोरी",
+      "lat": 20.2017,
+      "lon": 73.8349
+    },
+    {
+      "id": "vani",
+      "name_en": "Vani",
+      "name_mr": "वणी",
+      "taluka_en": "Dindori",
+      "taluka_mr": "दिंडोरी",
+      "lat": 20.3316,
+      "lon": 73.8943
+    },
+    {
+      "id": "palkhed",
+      "name_en": "Palkhed",
+      "name_mr": "पालखेड",
+      "taluka_en": "Dindori",
+      "taluka_mr": "दिंडोरी",
+      "lat": 20.1903,
+      "lon": 73.8852
+    },
+    {
+      "id": "chandwad",
+      "name_en": "Chandwad",
+      "name_mr": "चांदवड",
+      "taluka_en": "Chandwad",
+      "taluka_mr": "चांदवड",
+      "lat": 20.3306,
+      "lon": 74.2447
+    },
+    {
+      "id": "sinnar",
+      "name_en": "Sinnar",
+      "name_mr": "सिन्नर",
+      "taluka_en": "Sinnar",
+      "taluka_mr": "सिन्नर",
+      "lat": 19.8451,
+      "lon": 73.9987
+    },
+    {
+      "id": "kalwan",
+      "name_en": "Kalwan",
+      "name_mr": "कळवण",
+      "taluka_en": "Kalwan",
+      "taluka_mr": "कळवण",
+      "lat": 20.4904,
+      "lon": 74.0254
+    },
+    {
+      "id": "satana",
+      "name_en": "Satana",
+      "name_mr": "सटाणा",
+      "taluka_en": "Baglan",
+      "taluka_mr": "बागलाण",
+      "lat": 20.5948,
+      "lon": 74.203
+    },
+    {
+      "id": "nampur",
+      "name_en": "Nampur",
+      "name_mr": "नामपूर",
+      "taluka_en": "Baglan",
+      "taluka_mr": "बागलाण",
+      "lat": 20.7286,
+      "lon": 74.3113
+    },
+    {
+      "id": "deola",
+      "name_en": "Deola",
+      "name_mr": "देवळा",
+      "taluka_en": "Deola",
+      "taluka_mr": "देवळा",
+      "lat": 20.4612,
+      "lon": 74.1833
+    },
+    {
+      "id": "malegaon",
+      "name_en": "Malegaon",
+      "name_mr": "मालेगाव",
+      "taluka_en": "Malegaon",
+      "taluka_mr": "मालेगाव",
+      "lat": 20.5497,
+      "lon": 74.5346
+    },
+    {
+      "id": "nandgaon",
+      "name_en": "Nandgaon",
+      "name_mr": "नांदगाव",
+      "taluka_en": "Nandgaon",
+      "taluka_mr": "नांदगाव",
+      "lat": 20.3068,
+      "lon": 74.655
+    },
+    {
+      "id": "yeola",
+      "name_en": "Yeola",
+      "name_mr": "येवला",
+      "taluka_en": "Yeola",
+      "taluka_mr": "येवला",
+      "lat": 20.0424,
+      "lon": 74.4894
+    },
+    {
+      "id": "igatpuri",
+      "name_en": "Igatpuri",
+      "name_mr": "इगतपुरी",
+      "taluka_en": "Igatpuri",
+      "taluka_mr": "इगतपुरी",
+      "lat": 19.6952,
+      "lon": 73.5626
+    },
+    {
+      "id": "ghoti",
+      "name_en": "Ghoti",
+      "name_mr": "घोटी",
+      "taluka_en": "Igatpuri",
+      "taluka_mr": "इगतपुरी",
+      "lat": 19.7164,
+      "lon": 73.6282
+    },
+    {
+      "id": "trimbak",
+      "name_en": "Trimbak",
+      "name_mr": "त्र्यंबकेश्वर",
+      "taluka_en": "Trimbakeshwar",
+      "taluka_mr": "त्र्यंबकेश्वर",
+      "lat": 19.9327,
+      "lon": 73.5291
+    },
+    {
+      "id": "peth",
+      "name_en": "Peth",
+      "name_mr": "पेठ",
+      "taluka_en": "Peth",
+      "taluka_mr": "पेठ",
+      "lat": 20.2588,
+      "lon": 73.5036
+    },
+    {
+      "id": "surgana",
+      "name_en": "Surgana",
+      "name_mr": "सुरगाणा",
+      "taluka_en": "Surgana",
+      "taluka_mr": "सुरगाणा",
+      "lat": 20.5596,
+      "lon": 73.6375
+    }
+  ]
+}
