@@ -11,11 +11,30 @@ Cold nights in December and January damage grape bunches around Nashik. VineShie
 - **API:** Amazon API Gateway (HTTP API) + AWS Lambda, Python 3.12 (`/backend`)
 - **Infrastructure as code:** AWS SAM (`backend/template.yaml`)
 
+## How the risk is worked out
+- The forecast is Open-Meteo's **hourly** temperature for the farmer's location (free, no key).
+- A "night" runs from 6 pm to 8 am the next morning (IST). The coldest hour is usually just before dawn, so the night's risk uses the lowest hourly temperature in that window, not the calendar day's minimum.
+- Risk levels use these default thresholds for that minimum temperature $T_{\min}$. They are **indicative** and can be changed through environment variables (`RISK_WATCH_C`, `RISK_WARNING_C`, `RISK_SEVERE_C`):
+
+| Level | Condition |
+|---|---|
+| Watch | $T_{\min} \le 10\,^\circ\mathrm{C}$ |
+| Warning | $T_{\min} \le 7\,^\circ\mathrm{C}$ |
+| Severe | $T_{\min} \le 4\,^\circ\mathrm{C}$ |
+
+## Advice comes only from a vetted list
+`backend/src/shared/data/advice.json` holds every protective action VineShield can send, in Marathi, Hindi and English, each with its source. The agronomy follows ICAR-NRC Grapes weekly advisories. Entries marked `"vetted": false` are kept for review and are never sent. The AI may only choose and phrase actions from this list; the code rejects any other choice.
+
+## Data
+- `backend/src/shared/data/villages.json`: 23 grape-belt towns and taluka headquarters in Nashik district. Coordinates come from the Open-Meteo Geocoding API (GeoNames data, CC BY 4.0); `backend/scripts/build_villages.py` rebuilds the file.
+
 ## Run locally
 ```powershell
 cd backend
+py -3.12 -m unittest discover -s tests -t .     # run the tests
+py -3.12 scripts/check_forecast.py              # real forecast risk for a few villages
 sam build
-sam deploy            # uses samconfig.toml
+sam deploy                                      # uses samconfig.toml
 ```
 ```powershell
 cd frontend
