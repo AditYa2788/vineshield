@@ -11,6 +11,12 @@ Cold nights in December and January damage grape bunches around Nashik. VineShie
 - **API:** Amazon API Gateway (HTTP API) + AWS Lambda, Python 3.12 (`/backend`)
 - **Infrastructure as code:** AWS SAM (`backend/template.yaml`)
 
+## Frontend
+- Marathi first, with Hindi and English; mobile-first with large text.
+- **Register:** name, village (list or a tap on an OpenStreetMap map), email and alert language.
+- **Dashboard:** risk for tonight and tomorrow night from the live forecast, the alert history, and a **"Simulate a cold night"** button that runs the full alert with a fake 3 °C forecast.
+- Without `VITE_API_URL` the app runs in **demo mode**: a mock API in the browser that follows [docs/api.md](docs/api.md) and still reads the real Open-Meteo forecast.
+
 ## How the risk is worked out
 - The forecast is Open-Meteo's **hourly** temperature for the farmer's location (free, no key).
 - A "night" runs from 6 pm to 8 am the next morning (IST). The coldest hour is usually just before dawn, so the night's risk uses the lowest hourly temperature in that window, not the calendar day's minimum.
