@@ -1,0 +1,93 @@
+{
+  "about": "Protective actions VineShield may send. The LLM may only choose and rephrase entries with vetted=true; it must never invent advice. Entries with vetted=false are kept for review and are never sent.",
+  "review_status": "Draft. Agronomy grounded in ICAR-NRC Grapes weekly advisories; Marathi and Hindi wording needs a native speaker's check before launch.",
+  "sources": {
+    "nrc-2022-12": "ICAR-NRC Grapes, Weather Based Grape Advisory 22-28 Dec 2022, https://www.nrcgrapes.in/archives-Weekly%20Advisory/Weather%20Advisory%2022.12.22-28.12.22.htm",
+    "nrc-2024-01": "ICAR-NRC Grapes, Weather Based Grape Advisory 18-24 Jan 2024, https://www.nrcgrapes.in/archives-Weekly%20Advisory/Weather%20Advisory%2019-1-2023_24-1-2024.htm",
+    "monitoring": "Not an intervention: observe and ask a local expert.",
+    "unverified": "Commonly reported practice; not found in the NRC Grapes advisories checked."
+  },
+  "levels": ["watch", "warning", "severe"],
+  "actions": [
+    {
+      "id": "irrigation-moderate",
+      "min_level": "watch",
+      "priority": 1,
+      "vetted": true,
+      "source": "nrc-2022-12",
+      "en": "Do not over-irrigate. Cold nights slow root activity, and too much water can turn roots black. Water according to the vine's growth stage.",
+      "mr": "जास्त पाणी देऊ नका. थंड रात्रींमुळे मुळांची क्रिया मंदावते आणि जास्त पाण्याने मुळे काळी पडू शकतात. वेलीच्या वाढीच्या अवस्थेनुसारच पाणी द्या.",
+      "hi": "ज़्यादा सिंचाई न करें। ठंडी रातों में जड़ों की क्रिया धीमी हो जाती है और ज़्यादा पानी से जड़ें काली पड़ सकती हैं। बेल की बढ़वार की अवस्था के अनुसार ही पानी दें।"
+    },
+    {
+      "id": "sop-potash",
+      "min_level": "watch",
+      "priority": 2,
+      "vetted": true,
+      "source": "nrc-2022-12",
+      "en": "If you have not applied sulphate of potash (SOP) yet, it helps the vines in low temperatures. Check the dose for your stage with your agriculture adviser.",
+      "mr": "सल्फेट ऑफ पोटॅश (SOP) अजून दिले नसेल तर कमी तापमानात ते वेलींना उपयुक्त ठरते. आपल्या अवस्थेसाठी योग्य मात्रा कृषी सल्लागाराकडून निश्चित करा.",
+      "hi": "अगर सल्फेट ऑफ पोटाश (SOP) अभी तक नहीं दिया है, तो कम तापमान में यह बेलों के लिए फ़ायदेमंद है। अपनी अवस्था के लिए सही मात्रा कृषि सलाहकार से तय करें।"
+    },
+    {
+      "id": "berry-cracking",
+      "min_level": "warning",
+      "priority": 1,
+      "vetted": true,
+      "source": "nrc-2022-12",
+      "en": "In early and coloured varieties, a drop in temperature can crack berries near the stalk. If harvest is within 30 days, do not spray boron or calcium. If cracking appears, control disease and fruit flies.",
+      "mr": "लवकर तयार होणाऱ्या आणि रंगीत जातींमध्ये तापमान घटल्यास देठाजवळ मणी तडकू शकतात. काढणी ३० दिवसांत असेल तर बोरॉन किंवा कॅल्शियमची फवारणी करू नका. मणी तडकल्यास रोग आणि फळमाशीचे नियंत्रण करा.",
+      "hi": "जल्दी पकने वाली और रंगीन किस्मों में तापमान गिरने पर डंठल के पास दाने फट सकते हैं। अगर तुड़ाई ३० दिनों के अंदर है तो बोरॉन या कैल्शियम का छिड़काव न करें। दाने फटें तो रोग और फल मक्खी पर नियंत्रण करें।"
+    },
+    {
+      "id": "no-recut",
+      "min_level": "watch",
+      "priority": 4,
+      "vetted": true,
+      "source": "nrc-2024-01",
+      "en": "Do not take re-cuts on grafted vines until the vineyard's minimum temperature stays above 15 °C.",
+      "mr": "बागेतील किमान तापमान १५ °C पेक्षा जास्त होईपर्यंत कलम केलेल्या वेलींची री-कट घेऊ नका.",
+      "hi": "जब तक बाग का न्यूनतम तापमान १५ °C से ऊपर न हो, तब तक ग्राफ्ट की गई बेलों की री-कट न लें।"
+    },
+    {
+      "id": "check-at-dawn",
+      "min_level": "watch",
+      "priority": 3,
+      "vetted": true,
+      "source": "monitoring",
+      "en": "After the cold night, check vines and bunches early in the morning. If you see damage, contact your nearest Krishi Vigyan Kendra (KVK) or taluka agriculture officer.",
+      "mr": "थंड रात्रीनंतर सकाळी लवकर वेली आणि घड तपासा. नुकसान दिसल्यास जवळच्या कृषी विज्ञान केंद्राशी (KVK) किंवा तालुका कृषी अधिकाऱ्यांशी संपर्क करा.",
+      "hi": "ठंडी रात के बाद सुबह जल्दी बेलें और गुच्छे जाँचें। नुकसान दिखे तो नज़दीकी कृषि विज्ञान केंद्र (KVK) या तालुका कृषि अधिकारी से संपर्क करें।"
+    },
+    {
+      "id": "weekly-advisory",
+      "min_level": "severe",
+      "priority": 2,
+      "vetted": true,
+      "source": "monitoring",
+      "en": "Read this week's NRC Grapes advisory for spray and nutrient steps for your stage before acting.",
+      "mr": "फवारणी किंवा खत देण्यापूर्वी आपल्या अवस्थेसाठी या आठवड्याचा राष्ट्रीय द्राक्ष संशोधन केंद्राचा (NRC Grapes) सल्ला वाचा.",
+      "hi": "छिड़काव या खाद देने से पहले अपनी अवस्था के लिए इस हफ़्ते की राष्ट्रीय अंगूर अनुसंधान केंद्र (NRC Grapes) की सलाह पढ़ें।"
+    },
+    {
+      "id": "smoke-fires",
+      "min_level": "severe",
+      "priority": 9,
+      "vetted": false,
+      "source": "unverified",
+      "en": "Light smoky fires (shekoti) at the edges of the vineyard late at night.",
+      "mr": "रात्री उशिरा बागेच्या कडेला धुराच्या शेकोट्या पेटवा.",
+      "hi": "देर रात बाग के किनारों पर धुएँ वाली अलाव जलाएँ।"
+    },
+    {
+      "id": "cover-bunches",
+      "min_level": "severe",
+      "priority": 9,
+      "vetted": false,
+      "source": "unverified",
+      "en": "Cover bunches with paper bags or the canopy with a shade net or plastic for the night.",
+      "mr": "रात्रीसाठी घडांवर कागदी पिशव्या किंवा वेलींवर शेडनेट/प्लास्टिक झाका.",
+      "hi": "रात के लिए गुच्छों पर कागज़ की थैलियाँ या बेलों पर शेडनेट/प्लास्टिक ढकें।"
+    }
+  ]
+}
