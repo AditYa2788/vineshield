@@ -45,3 +45,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 def today_ist(now=None):
     return (now or datetime.now(IST)).astimezone(IST).date()
+
+
+def now_ist_string(now=None):
+    """Current IST time as "2026-12-18T19:05:12" (no offset), the API's time format."""
+    local = (now or datetime.now(IST)).astimezone(IST)
+    return local.replace(tzinfo=None).isoformat(timespec="seconds")

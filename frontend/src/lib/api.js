@@ -1,6 +1,6 @@
 // Talks to the AWS backend (docs/api.md). Farmer data falls back to an in-browser
 // mock that follows the same contract when VITE_API_URL is unset, or when
-// VITE_USE_MOCK=true (the API is deployed but its /farmers routes are not yet).
+// VITE_USE_MOCK=true (handy for offline UI work).
 // The /hello health check always uses the real API when VITE_API_URL is set.
 
 import adviceData from "@data/advice.json";
