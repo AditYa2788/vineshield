@@ -4,12 +4,61 @@ Frost alerts for Nashik grape farmers, in Marathi. Built for the WeMakeDevs × A
 
 Cold nights in December and January damage grape bunches around Nashik. VineShield checks the 48-hour forecast for each registered farmer every evening and, when a cold night is coming, emails them a Marathi alert with protective steps and a voice note.
 
-> Work in progress: this README will grow during the hackathon.
+**Live:** https://vineshield.amplify.app · **Writeup:** [docs/writeup.md](docs/writeup.md) · **Video script:** [docs/video-script.md](docs/video-script.md)
 
-## Stack
-- **Frontend:** React + Vite on AWS Amplify Hosting (`/frontend`)
-- **API:** Amazon API Gateway (HTTP API) + AWS Lambda, Python 3.12 (`/backend`)
-- **Infrastructure as code:** AWS SAM (`backend/template.yaml`)
+## Architecture
+Everything runs serverless in one AWS region (`ap-southeast-2`) and is defined in one SAM template, except the Amplify app, which is connected to this GitHub repo.
+
+```mermaid
+flowchart LR
+    farmer(["Farmer<br/>phone browser"])
+    subgraph AWS["AWS (ap-southeast-2)"]
+        amplify["AWS Amplify Hosting<br/>React site"]
+        apigw["Amazon API Gateway<br/>HTTP API"]
+        api["AWS Lambda<br/>api"]
+        sched["Amazon EventBridge<br/>Scheduler · 18:00 IST"]
+        checker["AWS Lambda<br/>checker"]
+        ddb[("Amazon DynamoDB<br/>Farmers · Alerts")]
+        bedrock["Amazon Bedrock<br/>Claude Haiku"]
+        polly["Amazon Polly<br/>Kajal, Hindi"]
+        s3[("Amazon S3<br/>voice notes")]
+        ses["Amazon SES<br/>email"]
+    end
+    meteo["Open-Meteo<br/>hourly forecast"]
+    advice[["advice.json<br/>vetted actions"]]
+
+    farmer -- "opens site" --> amplify
+    farmer -- "register · dashboard · simulate" --> apigw --> api
+    sched -- "every evening" --> checker
+    api & checker --> ddb
+    api & checker -- "forecast" --> meteo
+    api & checker -- "pick + phrase" --> bedrock
+    advice -. "only allowed steps" .-> bedrock
+    api & checker -- "speak" --> polly --> s3
+    api & checker -- "send alert" --> ses -- "email" --> farmer
+    s3 -. "presigned URL" .-> farmer
+```
+
+How an alert is made (the same code runs for the nightly check and the demo button):
+1. **Forecast:** hourly temperatures for the next two nights at the farm (Open-Meteo).
+2. **Risk:** the night's lowest temperature against the thresholds below.
+3. **Words:** Bedrock picks 2–4 steps by id from the vetted list and writes a short message; the code validates both and falls back to template text if anything is off.
+4. **Voice:** Polly reads the alert in Hindi into an MP3 in S3.
+5. **Delivery:** SES emails it; DynamoDB keeps it for the dashboard.
+
+| Service | Used for |
+|---|---|
+| AWS Amplify Hosting | Builds and serves the React site on every push to `main` |
+| Amazon API Gateway (HTTP API) | Public API, CORS limited to the site, throttled |
+| AWS Lambda (Python 3.12, arm64) | `api` (register, dashboard, simulate) and `checker` (nightly run) |
+| Amazon EventBridge Scheduler | Starts the checker at 18:00 IST daily |
+| Amazon DynamoDB | Farmers and their alert history |
+| Amazon Bedrock (Claude Haiku) | Alert wording and step choice, from the vetted list only |
+| Amazon Polly | Hindi voice note (no Marathi voice exists) |
+| Amazon S3 | Private voice-note storage, presigned links, 30-day expiry |
+| Amazon SES | Alert emails |
+| AWS SAM / CloudFormation | All backend infrastructure as code |
+| AWS Budgets | $1 alert, to stay within the free tier |
 
 ## Frontend
 - Marathi first, with Hindi and English; mobile-first with large text.
@@ -66,3 +115,10 @@ npm install
 npm run dev
 ```
 The frontend reads the API URL from `VITE_API_URL` (see `frontend/.env.example`).
+
+## Credits
+- Forecast and geocoding: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), with GeoNames place data (CC BY 4.0).
+- Map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), drawn with [Leaflet](https://leafletjs.com) (BSD-2-Clause) and [react-leaflet](https://github.com/PaulLeCam/react-leaflet) (Hippocratic-2.1).
+- Protective steps: adapted from ICAR-National Research Centre for Grapes, Pune, weekly advisories (sources listed per action in `advice.json`).
+- Font: Mukta (SIL Open Font License), via Google Fonts.
+- Built with AI help: see the AI tools section of [docs/writeup.md](docs/writeup.md).
