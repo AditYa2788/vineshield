@@ -38,6 +38,10 @@ aws lambda invoke --function-name <CheckerFunctionName output> --cli-binary-form
 ## Advice comes only from a vetted list
 `backend/src/shared/data/advice.json` holds every protective action VineShield can send, in Marathi, Hindi and English, each with its source. The agronomy follows ICAR-NRC Grapes weekly advisories. Entries marked `"vetted": false` are kept for review and are never sent. The AI may only choose and phrase actions from this list; the code rejects any other choice.
 
+## AI text and voice note
+- **Amazon Bedrock (Claude Haiku)** gets the risk data and the vetted actions allowed at that level. It returns a short message and 2–4 action **ids**. The code checks the ids against `advice.json`, checks that the message states the right temperature and is short, and shows the action wording from `advice.json`, never the model's. If Bedrock is unavailable or its reply fails a check, the alert uses template text and the default picks, so an alert always goes out. Each alert records `written_by: bedrock | template`.
+- **Amazon Polly** has no Marathi voice, so the voice note is in Hindi (Kajal, neural): the alert plus the numbered steps. MP3s live in a private S3 bucket (deleted after 30 days) and the API returns short-lived presigned URLs.
+
 ## Data
 - `backend/src/shared/data/villages.json`: 23 grape-belt towns and taluka headquarters in Nashik district. Coordinates come from the Open-Meteo Geocoding API (GeoNames data, CC BY 4.0); `backend/scripts/build_villages.py` rebuilds the file.
 

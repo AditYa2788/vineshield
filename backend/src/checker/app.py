@@ -60,7 +60,7 @@ def run(store, *, today, thresholds, dry_run=False, now=None):
                 summary["skipped_duplicate"] += 1
                 continue
 
-            alert = build_alert(farmer, night, today=today, now=now)
+            alert = build_alert(farmer, night, today=today, now=now, enrich=not dry_run)
             if not dry_run:
                 store.put_alert(farmer["id"], alert)
             summary["alerts"] += 1

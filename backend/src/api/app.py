@@ -17,7 +17,7 @@ import uuid
 from dataclasses import asdict
 from datetime import datetime, timezone
 
-from shared.alerts import simulate_cold_night
+from shared.alerts import public_alert, simulate_cold_night
 from shared.config import load_thresholds, now_ist_string, today_ist
 from shared.forecast import ForecastError, fetch_hourly
 from shared.places import inside_district, nearest_village, village_by_id
@@ -157,7 +157,7 @@ def get_farmer(event):
         "farmer": farmer,
         "thresholds": asdict(thresholds),
         "nights": nights,
-        "alerts": get_store().list_alerts(farmer["id"]),
+        "alerts": [public_alert(a) for a in get_store().list_alerts(farmer["id"])],
     })
 
 
@@ -167,7 +167,7 @@ def simulate(event):
         return respond(404, {"error": "not_found"})
     alert = simulate_cold_night(farmer, get_store())
     log.info("simulated alert %s for farmer %s", alert["id"], farmer["id"])
-    return respond(201, {"alert": alert})
+    return respond(201, {"alert": public_alert(alert)})
 
 
 ROUTES = {

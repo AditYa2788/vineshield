@@ -17,6 +17,10 @@ Parameters:
   RiskSevereC:
     Type: Number
     Default: 4
+  BedrockModelId:
+    Type: String
+    Default: au.anthropic.claude-haiku-5-5
+    Description: Inference profile for alert text; empty turns Bedrock off (template text)
 
 Globals:
   Function:
@@ -31,6 +35,8 @@ Globals:
         RISK_WATCH_C: !Ref RiskWatchC
         RISK_WARNING_C: !Ref RiskWarningC
         RISK_SEVERE_C: !Ref RiskSevereC
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        AUDIO_BUCKET: !Ref AudioBucket
 
 Resources:
   # Provisioned at 5 reads/writes per second each: 10 of the 25 that DynamoDB's
@@ -55,6 +61,22 @@ Resources:
         - {AttributeName: sk, KeyType: RANGE}
       ProvisionedThroughput: {ReadCapacityUnits: 5, WriteCapacityUnits: 5}
 
+  # Private bucket for the Hindi voice notes; served only via presigned URLs.
+  AudioBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - {Id: expire-old-audio, Status: Enabled, ExpirationInDays: 30}
+
   HttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
@@ -75,6 +97,16 @@ Resources:
       Policies:
         - DynamoDBCrudPolicy: {TableName: !Ref FarmersTable}
         - DynamoDBCrudPolicy: {TableName: !Ref AlertsTable}
+        - S3CrudPolicy: {BucketName: !Ref AudioBucket}
+        - Statement:
+            - Effect: Allow
+              Action: [polly:SynthesizeSpeech]
+              Resource: "*"
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub "arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*"
+                - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/*"
       Events:
         Hello:
           Type: HttpApi
@@ -98,6 +130,16 @@ Resources:
       Policies:
         - DynamoDBReadPolicy: {TableName: !Ref FarmersTable}
         - DynamoDBCrudPolicy: {TableName: !Ref AlertsTable}
+        - S3CrudPolicy: {BucketName: !Ref AudioBucket}
+        - Statement:
+            - Effect: Allow
+              Action: [polly:SynthesizeSpeech]
+              Resource: "*"
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - !Sub "arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*"
+                - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/*"
       Events:
         Nightly:
           Type: ScheduleV2
@@ -119,3 +161,5 @@ Outputs:
     Value: !Ref FarmersTable
   AlertsTableName:
     Value: !Ref AlertsTable
+  AudioBucketName:
+    Value: !Ref AudioBucket
