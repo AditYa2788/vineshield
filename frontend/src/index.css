@@ -518,3 +518,47 @@ button.link {
 @media (max-width: 360px) {
   .timeline { grid-template-columns: 1fr; }
 }
+
+/* ---------- simulate result ---------- */
+.success {
+  margin: 0;
+  color: #1e6b3a;
+  font-weight: 600;
+}
+
+/* ---------- how it works ---------- */
+.how ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.how li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.how-icon {
+  flex: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e8f5;
+}
+.how p {
+  margin: 2px 0 4px;
+}
+.how .aws {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: #6b4a00;
+  background: #fff4e0;
+  border: 1px solid #f3d9a6;
+  border-radius: 6px;
+  padding: 1px 6px;
+}

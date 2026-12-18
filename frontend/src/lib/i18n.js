@@ -51,7 +51,16 @@ const STRINGS = {
     emailedTag: "ईमेल पाठवला",
     whatToDo: "काय करावे",
     voiceNote: "आवाजातील सूचना (हिंदी)",
-    noAudio: "आवाजातील सूचना AWS जोडल्यानंतर इथे ऐकता येईल.",
+    noAudio: "या सूचनेसाठी आवाज उपलब्ध नाही.",
+    aiTag: "AI ने लिहिले",
+    simDone: (emailed) => `सूचना तयार झाली${emailed ? " आणि ईमेलवर पाठवली" : ""}. खाली पाहा.`,
+    howTitle: "हे कसे काम करते",
+    how: [
+      ["🕕", "रोज संध्याकाळी ६ वाजता", "तुमच्या बागेच्या ठिकाणचा पुढील दोन रात्रींचा हवामान अंदाज तपासला जातो.", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
+      ["🌡️", "धोका ओळखणे", "रात्रीचे सर्वात कमी तापमान मर्यादेखाली गेले तर सूचना तयार होते.", "AWS Lambda · Amazon DynamoDB"],
+      ["🍇", "मराठीत सूचना आणि उपाय", "उपाय फक्त तज्ज्ञांनी तपासलेल्या यादीतून; सोबत हिंदी आवाजात सूचना.", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["✉️", "ईमेलवर आणि डॅशबोर्डवर", "सूचना तुमच्या ईमेलवर येते आणि इथे इतिहासात दिसते.", "Amazon SES · AWS Amplify"],
+    ],
     switchFarmer: "दुसरी नोंदणी करा",
     mockBanner: "डेमो मोड: माहिती फक्त या ब्राउझरमध्ये साठवली आहे.",
     poweredBy: (region) => `AWS Lambda वर चालते · ${region}`,
@@ -100,7 +109,16 @@ const STRINGS = {
     emailedTag: "ईमेल भेजा गया",
     whatToDo: "क्या करें",
     voiceNote: "आवाज़ में चेतावनी (हिंदी)",
-    noAudio: "AWS जुड़ने के बाद आवाज़ वाली चेतावनी यहाँ सुनी जा सकेगी।",
+    noAudio: "इस चेतावनी के लिए आवाज़ उपलब्ध नहीं है।",
+    aiTag: "AI ने लिखा",
+    simDone: (emailed) => `चेतावनी तैयार हुई${emailed ? " और ईमेल पर भेजी गई" : ""}। नीचे देखें।`,
+    howTitle: "यह कैसे काम करता है",
+    how: [
+      ["🕕", "हर शाम 6 बजे", "आपके बाग की जगह का अगली दो रातों का मौसम अनुमान जाँचा जाता है।", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
+      ["🌡️", "खतरा पहचानना", "रात का सबसे कम तापमान सीमा से नीचे गया तो चेतावनी बनती है।", "AWS Lambda · Amazon DynamoDB"],
+      ["🍇", "चेतावनी और उपाय", "उपाय सिर्फ़ विशेषज्ञों की जाँची सूची से; साथ में हिंदी में आवाज़ वाली चेतावनी।", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["✉️", "ईमेल और डैशबोर्ड पर", "चेतावनी आपके ईमेल पर आती है और यहाँ इतिहास में दिखती है।", "Amazon SES · AWS Amplify"],
+    ],
     switchFarmer: "नया पंजीकरण करें",
     mockBanner: "डेमो मोड: जानकारी सिर्फ़ इसी ब्राउज़र में रखी गई है।",
     poweredBy: (region) => `AWS Lambda पर चलता है · ${region}`,
@@ -149,7 +167,16 @@ const STRINGS = {
     emailedTag: "Emailed",
     whatToDo: "What to do",
     voiceNote: "Voice note (Hindi)",
-    noAudio: "The voice note will play here once AWS is connected.",
+    noAudio: "No voice note for this alert.",
+    aiTag: "Written by AI",
+    simDone: (emailed) => `Alert created${emailed ? " and emailed" : ""}. See below.`,
+    howTitle: "How it works",
+    how: [
+      ["🕕", "Every evening at 6 pm", "The forecast for the next two nights at your vineyard is checked.", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
+      ["🌡️", "Spotting the risk", "If a night's lowest temperature crosses a threshold, an alert is made.", "AWS Lambda · Amazon DynamoDB"],
+      ["🍇", "Alert and steps", "Steps come only from an expert-vetted list, plus a Hindi voice note.", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["✉️", "By email and here", "The alert reaches your email and shows in your history here.", "Amazon SES · AWS Amplify"],
+    ],
     switchFarmer: "Register someone else",
     mockBanner: "Demo mode: data is stored only in this browser.",
     poweredBy: (region) => `Running on AWS Lambda · ${region}`,
@@ -177,7 +204,7 @@ const DAY_PERIODS = {
   hi: [[4, "रात"], [12, "सुबह"], [17, "दोपहर"], [20, "शाम"], [24, "रात"]],
 };
 
-export function formatTime(isoLocal, lang) {
+export function formatTime(isoLocal, lang, withMinutes = false) {
   // isoLocal is IST wall-clock time without offset, e.g. "2026-12-19T06:00".
   const periods = DAY_PERIODS[lang];
   if (!periods) {
@@ -185,22 +212,24 @@ export function formatTime(isoLocal, lang) {
       hour: "numeric",
       minute: "2-digit",
       timeZone: "UTC",
-    }).format(new Date(`${isoLocal}:00Z`));
+    }).format(new Date(`${isoLocal.slice(0, 16)}:00Z`));
   }
   const hour = Number(isoLocal.slice(11, 13));
+  const minute = Number(isoLocal.slice(14, 16)) || 0;
   const period = periods.find(([until]) => hour < until)[1];
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${period} ${new Intl.NumberFormat(LOCALES[lang]).format(hour12)}`;
+  const nf = new Intl.NumberFormat(LOCALES[lang]);
+  const mm = new Intl.NumberFormat(LOCALES[lang], { minimumIntegerDigits: 2 }).format(minute);
+  return withMinutes ? `${period} ${nf.format(hour12)}:${mm}` : `${period} ${nf.format(hour12)}`;
 }
 
 export function formatDateTime(isoLocal, lang) {
-  return new Intl.DateTimeFormat(LOCALES[lang] || LOCALES.mr, {
+  const date = new Intl.DateTimeFormat(LOCALES[lang] || LOCALES.mr, {
     day: "numeric",
     month: "short",
-    hour: "numeric",
-    minute: "2-digit",
     timeZone: "UTC",
-  }).format(new Date(`${isoLocal.slice(0, 16)}:00Z`));
+  }).format(new Date(`${isoLocal.slice(0, 10)}T00:00:00Z`));
+  return `${date}, ${formatTime(isoLocal, lang, true)}`;
 }
 
 export function formatTemp(c, lang) {

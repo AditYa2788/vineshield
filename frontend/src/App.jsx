@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Dashboard from "./components/Dashboard.jsx";
+import HowItWorks from "./components/HowItWorks.jsx";
 import RegisterForm from "./components/RegisterForm.jsx";
 import { backendInfo, USING_MOCK } from "./lib/api.js";
 import { LANGS, strings } from "./lib/i18n.js";
@@ -90,6 +91,7 @@ export default function App() {
               </p>
             )}
             <RegisterForm uiLang={uiLang} onRegistered={(f) => openDashboard(f.id)} />
+            <HowItWorks uiLang={uiLang} />
           </>
         )}
       </main>

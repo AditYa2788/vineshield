@@ -12,6 +12,7 @@ export default function Dashboard({ farmerId, uiLang, onSwitchFarmer }) {
   const [simulating, setSimulating] = useState(false);
   const [simError, setSimError] = useState(null);
   const [freshAlertId, setFreshAlertId] = useState(null);
+  const [simDone, setSimDone] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -29,10 +30,16 @@ export default function Dashboard({ farmerId, uiLang, onSwitchFarmer }) {
   async function simulate() {
     setSimulating(true);
     setSimError(null);
+    setSimDone(null);
     try {
       const { alert } = await api.simulate(farmerId);
       setFreshAlertId(alert.id);
+      setSimDone({ emailed: alert.emailed });
       setData((d) => ({ ...d, alerts: [alert, ...d.alerts] }));
+      // Bring the new alert into view once it has rendered.
+      requestAnimationFrame(() =>
+        document.getElementById(`alert-${alert.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
     } catch {
       setSimError(s.errGeneric);
     } finally {
@@ -67,6 +74,7 @@ export default function Dashboard({ farmerId, uiLang, onSwitchFarmer }) {
           {simulating ? s.simulating : `❄ ${s.simulate}`}
         </button>
         <small className="muted">{s.simulateHint}</small>
+        {simDone && <p className="success" role="status">✓ {s.simDone(simDone.emailed)}</p>}
         {simError && <p className="error">{simError}</p>}
       </section>
 
@@ -77,7 +85,7 @@ export default function Dashboard({ farmerId, uiLang, onSwitchFarmer }) {
         ) : (
           <div className="alerts">
             {alerts.map((a) => (
-              <div key={a.id} className={a.id === freshAlertId ? "fresh" : undefined}>
+              <div key={a.id} id={`alert-${a.id}`} className={a.id === freshAlertId ? "fresh" : undefined}>
                 <AlertCard alert={a} uiLang={uiLang} />
               </div>
             ))}

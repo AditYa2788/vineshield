@@ -12,7 +12,8 @@ export default function AlertCard({ alert, uiLang }) {
           {nightLabel(alert.night_of, uiLang)} · {formatTemp(alert.min_temp_c, uiLang)}°C
         </span>
         {alert.simulated && <span className="tag">{s.demoTag}</span>}
-        {alert.emailed && <span className="tag">{s.emailedTag}</span>}
+        {alert.emailed && <span className="tag">✉ {s.emailedTag}</span>}
+        {alert.written_by === "bedrock" && <span className="tag">{s.aiTag}</span>}
       </header>
 
       <p className="alert-message" lang={alert.lang}>
