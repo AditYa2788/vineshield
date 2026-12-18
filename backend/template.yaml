@@ -17,6 +17,13 @@ Parameters:
   RiskSevereC:
     Type: Number
     Default: 4
+  SenderEmail:
+    Type: String
+    Default: ""
+    Description: SES-verified address alerts are sent from (empty turns email off)
+  SiteUrl:
+    Type: String
+    Default: https://vineshield.amplify.app
   BedrockModelId:
     Type: String
     Default: au.anthropic.claude-haiku-5-5
@@ -37,6 +44,8 @@ Globals:
         RISK_SEVERE_C: !Ref RiskSevereC
         BEDROCK_MODEL_ID: !Ref BedrockModelId
         AUDIO_BUCKET: !Ref AudioBucket
+        SENDER_EMAIL: !Ref SenderEmail
+        SITE_URL: !Ref SiteUrl
 
 Resources:
   # Provisioned at 5 reads/writes per second each: 10 of the 25 that DynamoDB's
@@ -103,6 +112,9 @@ Resources:
               Action: [polly:SynthesizeSpeech]
               Resource: "*"
             - Effect: Allow
+              Action: [ses:SendEmail]
+              Resource: !Sub "arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*"
+            - Effect: Allow
               Action: [bedrock:InvokeModel]
               Resource:
                 - !Sub "arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*"
@@ -135,6 +147,9 @@ Resources:
             - Effect: Allow
               Action: [polly:SynthesizeSpeech]
               Resource: "*"
+            - Effect: Allow
+              Action: [ses:SendEmail]
+              Resource: !Sub "arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*"
             - Effect: Allow
               Action: [bedrock:InvokeModel]
               Resource:

@@ -42,6 +42,13 @@ aws lambda invoke --function-name <CheckerFunctionName output> --cli-binary-form
 - **Amazon Bedrock (Claude Haiku)** gets the risk data and the vetted actions allowed at that level. It returns a short message and 2–4 action **ids**. The code checks the ids against `advice.json`, checks that the message states the right temperature and is short, and shows the action wording from `advice.json`, never the model's. If Bedrock is unavailable or its reply fails a check, the alert uses template text and the default picks, so an alert always goes out. Each alert records `written_by: bedrock | template`.
 - **Amazon Polly** has no Marathi voice, so the voice note is in Hindi (Kajal, neural): the alert plus the numbered steps. MP3s live in a private S3 bucket (deleted after 30 days) and the API returns short-lived presigned URLs.
 
+## Email
+**Amazon SES** emails each alert in the farmer's language: the risk, the steps, and a link to their dashboard (which has the voice note). SES starts in sandbox mode, so it only delivers to verified addresses; other sends fail quietly and the alert is kept with `emailed: false`. The sender is a deploy-time parameter, so no address is stored in the repo:
+
+```powershell
+sam deploy --parameter-overrides SenderEmail=<your SES-verified address>
+```
+
 ## Data
 - `backend/src/shared/data/villages.json`: 23 grape-belt towns and taluka headquarters in Nashik district. Coordinates come from the Open-Meteo Geocoding API (GeoNames data, CC BY 4.0); `backend/scripts/build_villages.py` rebuilds the file.
 

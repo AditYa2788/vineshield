@@ -9,7 +9,7 @@ Invoke by hand with {"dry_run": true} to see what it would do without saving.
 
 import logging
 
-from shared.alerts import already_alerted, build_alert
+from shared.alerts import already_alerted, build_alert, deliver
 from shared.config import load_thresholds, today_ist
 from shared.forecast import ForecastError, fetch_hourly
 from shared.risk import evaluate_nights, worst_night
@@ -62,7 +62,7 @@ def run(store, *, today, thresholds, dry_run=False, now=None):
 
             alert = build_alert(farmer, night, today=today, now=now, enrich=not dry_run)
             if not dry_run:
-                store.put_alert(farmer["id"], alert)
+                deliver(farmer, alert, store)
             summary["alerts"] += 1
             summary["created"].append({"farmer_id": farmer["id"], "night_of": night["night_of"],
                                        "level": night["level"], "min_temp_c": night["min_temp_c"]})

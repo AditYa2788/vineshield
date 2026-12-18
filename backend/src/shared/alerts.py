@@ -5,13 +5,13 @@ Shared by the simulate endpoint and the nightly checker:
    unavailable or its reply fails the checks, the template text and default
    picks from messages.py / advice.py are used instead.
 2. Polly reads the alert in Hindi into an MP3 in S3 (skipped on failure).
-SES email plugs in here as a later step.
+3. SES emails it to the farmer (deliver), then it is saved.
 """
 
 import uuid
 from datetime import datetime
 
-from shared import advice, bedrock, voice
+from shared import advice, bedrock, email, voice
 from shared.config import load_thresholds, now_ist_string, today_ist
 from shared.forecast import fake_cold_forecast
 from shared.messages import alert_message, night_phrase
@@ -80,6 +80,13 @@ def already_alerted(store, farmer_id, night):
     )
 
 
+def deliver(farmer, alert, store):
+    """Email the alert (if SES will take it), then save it with the outcome."""
+    alert["emailed"] = email.send_alert(farmer, alert, place_label(farmer, alert["lang"]))
+    store.put_alert(farmer["id"], alert)
+    return alert
+
+
 def simulate_cold_night(farmer, store, now: datetime = None):
     """The demo: run the alert pipeline on a fake forecast with a 3 °C night tonight."""
     today = today_ist(now)
@@ -87,5 +94,4 @@ def simulate_cold_night(farmer, store, now: datetime = None):
     nights = evaluate_nights(times, temps, load_thresholds(), today)
     night = worst_night(nights)
     alert = build_alert(farmer, night, today=today, now=now, simulated=True)
-    store.put_alert(farmer["id"], alert)
-    return alert
+    return deliver(farmer, alert, store)
