@@ -13,7 +13,7 @@ from shared.config import load_thresholds, now_ist_string, today_ist
 from shared.forecast import fake_cold_forecast
 from shared.messages import alert_message, night_phrase
 from shared.places import place_label
-from shared.risk import evaluate_nights, worst_night
+from shared.risk import evaluate_nights, level_rank, worst_night
 
 SIMULATED_COLDEST_C = 3.0
 
@@ -42,6 +42,21 @@ def build_alert(farmer, night, *, today, now=None, simulated=False):
         "emailed": False,
         "simulated": simulated,
     }
+
+
+def already_alerted(store, farmer_id, night):
+    """True if a real (not simulated) alert exists for this night at this level or worse.
+
+    The checker runs every evening and looks two nights ahead, so it sees each
+    night twice; a second alert only goes out if the risk got worse.
+    """
+    rank = level_rank(night["level"])
+    return any(
+        not a.get("simulated")
+        and a["night_of"] == night["night_of"]
+        and level_rank(a["level"]) >= rank
+        for a in store.list_alerts(farmer_id)
+    )
 
 
 def simulate_cold_night(farmer, store, now: datetime = None):

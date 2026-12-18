@@ -28,6 +28,13 @@ Cold nights in December and January damage grape bunches around Nashik. VineShie
 | Warning | $T_{\min} \le 7\,^\circ\mathrm{C}$ |
 | Severe | $T_{\min} \le 4\,^\circ\mathrm{C}$ |
 
+## The nightly check
+EventBridge Scheduler starts the `checker` Lambda every day at 18:00 IST. For each farmer it reads the forecast for tonight and tomorrow night and saves an alert for the riskier night. A night gets a second alert only if its risk got worse, so the two looks at each night don't send duplicates. Farms within about 1 km share one forecast call. Run it by hand without saving anything:
+
+```powershell
+aws lambda invoke --function-name <CheckerFunctionName output> --cli-binary-format raw-in-base64-out --payload '{"dry_run": true}' out.json
+```
+
 ## Advice comes only from a vetted list
 `backend/src/shared/data/advice.json` holds every protective action VineShield can send, in Marathi, Hindi and English, each with its source. The agronomy follows ICAR-NRC Grapes weekly advisories. Entries marked `"vetted": false` are kept for review and are never sent. The AI may only choose and phrase actions from this list; the code rejects any other choice.
 

@@ -89,7 +89,29 @@ Resources:
           Type: HttpApi
           Properties: {ApiId: !Ref HttpApi, Path: "/farmers/{id}/simulate", Method: POST}
 
+  CheckerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: checker.app.handler
+      Timeout: 300  # one forecast call per location, with retries
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref FarmersTable}
+        - DynamoDBCrudPolicy: {TableName: !Ref AlertsTable}
+      Events:
+        Nightly:
+          Type: ScheduleV2
+          Properties:
+            Name: vineshield-nightly-check
+            Description: Check every farmer's forecast at 18:00 IST
+            ScheduleExpression: cron(0 18 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+            # Safe to retry: alerts already saved for a night are skipped.
+            RetryPolicy: {MaximumRetryAttempts: 2}
+
 Outputs:
+  CheckerFunctionName:
+    Value: !Ref CheckerFunction
   ApiUrl:
     Description: Base URL of the HTTP API
     Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
