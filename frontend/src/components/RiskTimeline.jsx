@@ -29,6 +29,7 @@ export default function RiskTimeline({ nights, thresholds, lang }) {
                 <strong>{nightLabel(n.night_of, lang)}</strong>
                 <span className="muted">{formatDate(n.night_of, lang)}</span>
               </div>
+              <small className="muted temp-label">{s.forecastLow}</small>
               <div className="night-temp">
                 {formatTemp(n.min_temp_c, lang)}
                 <span>°C</span>
