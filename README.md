@@ -4,7 +4,7 @@ Cold-wave alerts for Nashik grape farmers, in Marathi. Built for the WeMakeDevs 
 
 Cold nights in December and January damage grape bunches around Nashik. VineShield checks the 48-hour forecast for each registered farmer every evening and, when a cold night is coming, emails them a Marathi alert with protective steps and a voice note.
 
-**Live:** https://vineshield.amplify.app · **Writeup:** [docs/writeup.md](docs/writeup.md) · **Video script:** [docs/video-script.md](docs/video-script.md)
+**Live:** https://vineshield.amplify.app · **Writeup:** [docs/writeup.md](docs/writeup.md)
 
 ## Architecture
 Everything runs serverless in one AWS region (`ap-southeast-2`) and is defined in one SAM template, except the Amplify app, which is connected to this GitHub repo.
