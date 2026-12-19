@@ -58,7 +58,7 @@ const STRINGS = {
     how: [
       ["🕕", "रोज संध्याकाळी ६ वाजता", "तुमच्या बागेच्या ठिकाणचा पुढील दोन रात्रींचा हवामान अंदाज तपासला जातो.", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
       ["🌡️", "धोका ओळखणे", "रात्रीचे सर्वात कमी तापमान मर्यादेखाली गेले तर सूचना तयार होते.", "AWS Lambda · Amazon DynamoDB"],
-      ["🍇", "मराठीत सूचना आणि उपाय", "उपाय फक्त तज्ज्ञांनी तपासलेल्या यादीतून; सोबत हिंदी आवाजात सूचना.", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["🍇", "मराठीत सूचना आणि उपाय", "उपाय फक्त तज्ज्ञांनी तपासलेल्या यादीतून; सोबत हिंदी आवाजात सूचना.", "Amazon Bedrock (प्रवेश प्रलंबित) · Amazon Polly · Amazon S3"],
       ["✉️", "ईमेलवर आणि डॅशबोर्डवर", "सूचना तुमच्या ईमेलवर येते आणि इथे इतिहासात दिसते.", "Amazon SES · AWS Amplify"],
     ],
     switchFarmer: "दुसरी नोंदणी करा",
@@ -116,7 +116,7 @@ const STRINGS = {
     how: [
       ["🕕", "हर शाम 6 बजे", "आपके बाग की जगह का अगली दो रातों का मौसम अनुमान जाँचा जाता है।", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
       ["🌡️", "खतरा पहचानना", "रात का सबसे कम तापमान सीमा से नीचे गया तो चेतावनी बनती है।", "AWS Lambda · Amazon DynamoDB"],
-      ["🍇", "चेतावनी और उपाय", "उपाय सिर्फ़ विशेषज्ञों की जाँची सूची से; साथ में हिंदी में आवाज़ वाली चेतावनी।", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["🍇", "चेतावनी और उपाय", "उपाय सिर्फ़ विशेषज्ञों की जाँची सूची से; साथ में हिंदी में आवाज़ वाली चेतावनी।", "Amazon Bedrock (एक्सेस लंबित) · Amazon Polly · Amazon S3"],
       ["✉️", "ईमेल और डैशबोर्ड पर", "चेतावनी आपके ईमेल पर आती है और यहाँ इतिहास में दिखती है।", "Amazon SES · AWS Amplify"],
     ],
     switchFarmer: "नया पंजीकरण करें",
@@ -174,7 +174,7 @@ const STRINGS = {
     how: [
       ["🕕", "Every evening at 6 pm", "The forecast for the next two nights at your vineyard is checked.", "EventBridge Scheduler · AWS Lambda · Open-Meteo"],
       ["🌡️", "Spotting the risk", "If a night's lowest temperature crosses a threshold, an alert is made.", "AWS Lambda · Amazon DynamoDB"],
-      ["🍇", "Alert and steps", "Steps come only from an expert-vetted list, plus a Hindi voice note.", "Amazon Bedrock · Amazon Polly · Amazon S3"],
+      ["🍇", "Alert and steps", "Steps come only from an expert-vetted list, plus a Hindi voice note.", "Amazon Bedrock (access pending) · Amazon Polly · Amazon S3"],
       ["✉️", "By email and here", "The alert reaches your email and shows in your history here.", "Amazon SES · AWS Amplify"],
     ],
     switchFarmer: "Register someone else",
