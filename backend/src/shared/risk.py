@@ -1,4 +1,4 @@
-"""Turn an hourly temperature forecast into per-night frost risk."""
+"""Turn an hourly temperature forecast into per-night cold risk."""
 
 from datetime import date, datetime, timedelta
 

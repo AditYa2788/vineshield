@@ -1,6 +1,6 @@
 # VineShield
 
-Frost alerts for Nashik grape farmers, in Marathi. Built for the WeMakeDevs × AWS **Winter Hacks** hackathon.
+Cold-wave alerts for Nashik grape farmers, in Marathi. Built for the WeMakeDevs × AWS **Winter Hacks** hackathon.
 
 Cold nights in December and January damage grape bunches around Nashik. VineShield checks the 48-hour forecast for each registered farmer every evening and, when a cold night is coming, emails them a Marathi alert with protective steps and a voice note.
 

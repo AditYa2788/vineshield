@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: VineShield - frost alerts for Nashik grape farmers
+Description: VineShield - cold-wave alerts for Nashik grape farmers
 
 Parameters:
   AllowedOrigins:

@@ -1,4 +1,4 @@
-"""Print tonight's and tomorrow night's frost risk for some Nashik villages.
+"""Print tonight's and tomorrow night's cold risk for some Nashik villages.
 
 Usage:  py -3.12 scripts/check_forecast.py [village-id ...]
         (no ids = a handful of grape villages)

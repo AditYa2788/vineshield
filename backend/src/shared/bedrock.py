@@ -22,7 +22,7 @@ LANG_NAMES = {"mr": "Marathi", "hi": "Hindi", "en": "English"}
 MAX_MESSAGE_CHARS = 400
 
 SYSTEM = (
-    "You write short frost alerts for grape farmers near Nashik, India. "
+    "You write short cold-wave alerts for grape farmers near Nashik, India. "
     "You never give farming advice of your own: protective steps are chosen only "
     "from the list you are given, by id. Reply with JSON only."
 )

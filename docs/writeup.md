@@ -1,9 +1,9 @@
-# VineShield: frost alerts for Nashik grape farmers
+# VineShield: cold-wave alerts for Nashik grape farmers
 
 **Live:** https://vineshield.amplify.app · **Code:** https://github.com/AditYa2788/vineshield
 
 ## The problem
-Nashik district is India's biggest grape-growing region, and its harvest runs through winter. A cold night in December or January can crack berries, slow ripening and invite disease, and a single bad night can cost a farmer a large share of a season's income. Farmers usually learn about a cold wave from the news or the morning after it hits, when it is too late to irrigate, spray or check the vines. Forecasts that could warn them exist, but they are in English, on generic weather apps, and say nothing about what a grape grower should actually do.
+Nashik district is India's biggest grape-growing region, and its harvest runs through winter. True frost, with ice at 0 °C, is rare here. The danger is the cold wave: unlike frost in colder wine regions, it hurts Nashik's grapes well above freezing, because the fruit is already on the vine. A cold night in December or January can crack berries, slow ripening and invite disease, and a single bad night can cost a farmer a large share of a season's income. Farmers usually learn about a cold wave from the news or the morning after it hits, when it is too late to irrigate, spray or check the vines. Forecasts that could warn them exist, but they are in English, on generic weather apps, and say nothing about what a grape grower should actually do.
 
 ## What VineShield does
 A farmer registers once, in Marathi by default (Hindi and English are options): name, email, and their village, picked from a list or by tapping their vineyard on a map.
@@ -31,14 +31,14 @@ Everything is serverless, runs in one region, and (apart from the Amplify app) i
 **Bedrock status:** our new AWS account was refused Bedrock model calls ("Operation not allowed") during the hackathon, a restriction AWS places on some new accounts; we asked AWS Support to lift it. The Bedrock step is deployed and covered by tests, and until access is granted the alerts use the vetted template text. *(Update this paragraph if access arrives before submission.)*
 
 ## Design choices
-- **Safety over fluency.** An LLM must never invent farming advice, so it only chooses from a vetted list and its output is validated. A wrong spray recommendation could do more harm than the frost.
-- **Nights, not days.** Frost risk peaks just before dawn, so a "night" runs from 6 pm to 8 am and uses the coldest hour, not the calendar day's minimum.
+- **Safety over fluency.** An LLM must never invent farming advice, so it only chooses from a vetted list and its output is validated. A wrong spray recommendation could do more harm than the cold.
+- **Nights, not days.** The cold peaks just before dawn, so a "night" runs from 6 pm to 8 am and uses the coldest hour, not the calendar day's minimum.
 - **Thresholds are configuration**, not code, and the UI says they are indicative: sensitivity depends on the vine's stage and variety.
 - **Email, not SMS.** Commercial SMS in India needs DLT registration that couldn't be done in the hackathon window.
 - **Built for phones:** Marathi first, large text, farmer-style times ("पहाटे ६", 6 at dawn) and Devanagari digits.
 
 ## What's next
-Moving SES out of sandbox so any farmer can be emailed, WhatsApp delivery, a Marathi voice once one is available, and tuning thresholds per grape variety with agronomists.
+Moving SES out of sandbox so any farmer can be emailed, WhatsApp delivery, alerts for unseasonal rain and hail (which cause bigger losses in some seasons, and use the same pipeline with a new rule on Open-Meteo's rain forecast), a Marathi voice once one is available, and tuning thresholds per grape variety with agronomists.
 
 ## AI tools used
 - **Claude Code** (Anthropic, Claude Opus model): pair-programmed most of the code, the SAM template, tests and documentation, and walked through the AWS setup. All AWS resources were created on our own account with our approval at each step.
